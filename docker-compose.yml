@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: marcae-postgres
+    environment:
+      POSTGRES_DB: marcae_db
+      POSTGRES_USER: marcae
+      POSTGRES_PASSWORD: marcae123
+
+    ports:
+      - "5433:5432"
+    volumes:
+      - marcae_pgdata_v2:/var/lib/postgresql/data
+
+volumes:
+  marcae_pgdata_v2:
